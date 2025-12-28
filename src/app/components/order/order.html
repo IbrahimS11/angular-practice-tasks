@@ -1,0 +1,39 @@
+<div class="container">
+            <div class="col-12">
+                <h2 class="text-primary fw-bold ">الفئات</h2>
+                <div class="row row-cols-1 row-cols-md-8 g-4 my-5">
+                <div appBorder="gray" BorderHighlightColor="white" (click)="CategorySelected=category.Id" *ngFor="let category of categories" class="card col-2 btn btn-success pl-2" >
+                <div class="card-body">
+                    <h6 class="card-title text-center text-success">{{category.Name}}</h6>
+                </div>
+            </div>
+            </div>
+
+<select class="form-select my-3"  [(ngModel)]="CategorySelected">
+    <option [ngValue]="0" >All Categories</option>
+  <option [ngValue]="category.Id" *ngFor="let category of categories">{{category.Name}}</option>
+</select>
+<app-products [ProductRempovedFromCart]="ProductRempovedFromCart" [CategorySelected]="CategorySelected" (AddProductToCart)="ProductToCart($event)"></app-products>
+<div class="col-12">
+    <h2 class="text-primary fw-bold ">Order Details</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th scope="col">Product Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Total Price</th>
+            <th scope="col">Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let orderItem of OrderItems">
+            <td>{{orderItem.Name}}</td>
+            <td>{{orderItem.Price | currency:'EGP'}}</td>
+            <td>{{orderItem.Quantitity}}</td>
+            <td>{{(orderItem.Price*orderItem.Quantitity) | currency:'EGP'}}</td>
+            <td><button class="btn btn-danger" (click)="RemoveProductFromOrder(orderItem)">Remove</button></td>
+        </tr>
+        </tbody>
+      </table>
+</div>

@@ -1,3 +1,16 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { Products } from './components/products/products';
+import { Category } from './components/category/category';
+import { Order } from './components/order/order';
+import { Details } from './components/details/details';
+import { LoginComponent } from './components/Login/login-component/login-component';
+import { authGuard } from './guards/auth-guard';
+export const routes: Routes = [
+    { path: '', redirectTo: '/products', pathMatch: 'full' },
+    { path: 'products', component: Products, canActivate:[authGuard] },
+    { path: 'products/:id', component: Details },
+    { path: 'categories', component: Category },
+    { path: 'order', component: Order },
+    { path: 'login',component: LoginComponent},
+    { path: '**', redirectTo: '/products' } 
+];

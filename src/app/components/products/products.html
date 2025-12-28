@@ -1,0 +1,21 @@
+    
+<h1>Total Price Order : {{TotalPrice}}</h1>
+<h1>My Date is {{NatunalID|birthDateFromNID:'MM'}}</h1>
+<div class="row row-cols-1 row-cols-md-4 g-4 my-5">
+  <div class="col py-3 card " (click)="ProductDetails(P.Id)" appHighLight="white" ColorFromElement="green" *ngFor="let P of Products" [hidden]="CategorySelected!==P.categoryId&&CategorySelected!==0">
+    @if(P.Quantitity>0){
+    <div class="card h-100">
+      <img src="https://picsum.photos/seed/picsum/200/300" style="height: 200px;" class="card-img-top " alt="...">
+      <div class="card-body text-center">
+        <h3 class="card-title">{{P.Name}}</h3>
+        <span style="color:green">  {{P.Price | currency:'EGP'}}</span>
+        <p [style.color]="(P.Quantitity>=5)?'lightgreen':(P.Quantitity>=2)?'yellow':'Red'" >Quantity: {{P.Quantitity-quantity}}</p>
+        <input type="number" min="1" [max]="P.Quantitity" class="form-control mb-3"  placeholder="Quantity" #quan ((change))="quantity=+quan.value; $event.stopPropagation()" [value]="1"/>    
+        <button class="btn btn-primary" (click)="addToCart(P.Id,P.Price,quan.value)" (click)="ProductToCart($event,P,+quan.value)">Add to Cart </button>
+      </div>
+    </div>
+  }
+  </div>
+
+ 
+</div>
