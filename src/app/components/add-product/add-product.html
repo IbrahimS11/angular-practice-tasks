@@ -1,0 +1,29 @@
+<div>{{newProduct|json}}</div>
+<form (submit)="SaveProduct()">
+    <div class="mb-3">
+        <label for="productName" class="form-label">Product Name:</label>
+        <input type="text" class="form-control" [(ngModel)]="newProduct.Name" name="Name" required>
+    </div>
+    <div>
+        <label for="CategoryId" class="form-label">Product Price:</label>
+        <input type="number" class="form-control" [(ngModel)]="newProduct.Price" name="Price" required>
+    </div>
+    <div>
+        <label for="CategoryId" class="form-label">Product Category:</label>
+        <select class="form-control" [(ngModel)]="newProduct.categoryId" name="CategoryId" required>
+            <option value="">Select a Category</option>
+            <!-- <option *ngFor="let category of Categories" [value]="category.Id">{{category.Name}}</option> -->
+            @for(cat of Categories; track cat.Id)
+            {
+                <option [value]="+cat.Id">{{cat.Name}}</option>
+            }
+        
+        </select>
+    </div>
+    <div>
+        <label for="Image" class="form-label">Product Image :</label>
+        <input type="file" class="form-control" [(ngModel)]="newProduct.ImageURL" name="ImageURL" >
+    </div>
+    <button type="submit"  class="btn btn-success">@if(AddOrUpdate){Add Product}@else{Update Product}</button>
+    
+</form>>

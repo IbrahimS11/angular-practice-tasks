@@ -10,6 +10,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   }
   //_router.navigateByUrl('/Login');
   else{
+    //we can make here alert message or toast notification
     _router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
     return false;
   }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Product } from '../../Models/product';
 import { CommonModule } from '@angular/common';
 import{ ICategory } from '../../Models/icategory';
@@ -9,6 +9,7 @@ import { Border } from '../../directives/border';
 import { BirthDateFromNIDPipe } from '../../pipes/birth-date-from-nid-pipe';
 import { ProductsStatic } from '../../Services/products-static';
 import { Details } from '../details/details';
+import { ApiProductService } from '../../Services/api-product-service';
 @Component({
   selector: 'app-products',
   standalone: true,
@@ -16,7 +17,7 @@ import { Details } from '../details/details';
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
-export class Products {
+export class Products implements OnInit {
   
    Products!: Product[] ;
    
@@ -33,8 +34,8 @@ export class Products {
   }
   productOrdered:Product;
   @Output() AddProductToCart:EventEmitter<Product>
-  constructor(ProductsServices:ProductsStatic ,private router:Router) {
-    this.Products=ProductsServices.GetAllProducts();
+  constructor(ProductsServices:ProductsStatic ,private router:Router ,private _ApiProductService:ApiProductService) {
+    //this.Products=ProductsServices.GetAllProducts();
     this.productOrdered={
       Id:0,
       Name:'',
@@ -43,6 +44,14 @@ export class Products {
       categoryId:0
     }
     this.AddProductToCart=new EventEmitter<Product>();
+  }
+  ngOnInit(){
+    this._ApiProductService.GetAllProducts().subscribe({
+      next: (data) => {
+        console.log(data);
+        this.Products = data;
+      }
+    });
   }
   ProductToCart(event:MouseEvent,productFromView:Product, quantity:number)
   {
@@ -71,6 +80,10 @@ export class Products {
   ProductDetails(Id:number)
   {
     this.router.navigateByUrl('/products/'+Id);
+  }
+  updateProduct(event:MouseEvent,Id:number){
+    event.stopPropagation();
+    this.router.navigateByUrl('/updateProduct/'+Id);
   }
   
   

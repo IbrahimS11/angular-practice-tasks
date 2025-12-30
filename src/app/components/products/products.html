@@ -12,6 +12,7 @@
         <p [style.color]="(P.Quantitity>=5)?'lightgreen':(P.Quantitity>=2)?'yellow':'Red'" >Quantity: {{P.Quantitity-quantity}}</p>
         <input type="number" min="1" [max]="P.Quantitity" class="form-control mb-3"  placeholder="Quantity" #quan ((change))="quantity=+quan.value; $event.stopPropagation()" [value]="1"/>    
         <button class="btn btn-primary" (click)="addToCart(P.Id,P.Price,quan.value)" (click)="ProductToCart($event,P,+quan.value)">Add to Cart </button>
+        <button class="btn btn-warning mx-2" (click)="updateProduct($event,P.Id)">update</button>
       </div>
     </div>
   }

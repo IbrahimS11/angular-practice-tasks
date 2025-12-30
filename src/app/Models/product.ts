@@ -4,4 +4,5 @@ export interface Product {
      Price: number;
      Quantitity: number;
      categoryId: number;
+     ImageURL?:string;
 }
