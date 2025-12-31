@@ -11,7 +11,7 @@ export const routes: Routes = [
     { path: 'products', component: Products, canActivate:[authGuard] },
     { path: 'products/:id', component: Details },
     { path: 'categories', component: Category },
-    { path: 'order', component: Order },
+    { path: 'order', component: Order ,canActivate:[authGuard]},
     { path: 'login',component: LoginComponent},
     { path: 'addProduct',component:AddProduct},
     { path: 'updateProduct/:id',component:AddProduct},

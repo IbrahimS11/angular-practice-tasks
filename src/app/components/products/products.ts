@@ -48,9 +48,16 @@ export class Products implements OnInit {
   ngOnInit(){
     this._ApiProductService.GetAllProducts().subscribe({
       next: (data) => {
-        console.log(data);
+        //console.log(data);
         this.Products = data;
       }
+    });
+    this._ApiProductService.GetAllFromBackEndNet().subscribe({
+      next: (data) => {
+        console.log("Data from .Net Backend:");
+        console.log(data);
+      },
+      error:(err)=>{console.log(err)}
     });
   }
   ProductToCart(event:MouseEvent,productFromView:Product, quantity:number)
